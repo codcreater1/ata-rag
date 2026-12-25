@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" role="img" aria-label="Best similarity score of a question. Questions the site cannot answer score 0.521 to 0.579, questions it can answer score 0.613 to 0.781. The gate sits between them at 0.60." font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><style>@media (prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}</style>
+<rect width="1200" height="250" fill="#ffffff"/>
+<path d="M420.0 48V200" stroke="#dfe4ec"/><text x="420.0" y="228" font-size="17" fill="#4c5b78" text-anchor="middle">0.50</text>
+<path d="M656.7 48V200" stroke="#dfe4ec"/><text x="656.7" y="228" font-size="17" fill="#4c5b78" text-anchor="middle">0.60</text>
+<path d="M893.3 48V200" stroke="#dfe4ec"/><text x="893.3" y="228" font-size="17" fill="#4c5b78" text-anchor="middle">0.70</text>
+<path d="M1130.0 48V200" stroke="#dfe4ec"/><text x="1130.0" y="228" font-size="17" fill="#4c5b78" text-anchor="middle">0.80</text>
+<text x="24" y="99" font-size="21" font-weight="600" fill="#14203a">Questions the site cannot answer</text><path d="M469.7 92H607.0" stroke="#f47230" stroke-width="16"/>
+<text x="469.7" y="77" font-size="17" fill="#4c5b78" text-anchor="start">0.521</text>
+<text x="607.0" y="77" font-size="17" fill="#4c5b78" text-anchor="end">0.579</text>
+<text x="24" y="165" font-size="21" font-weight="600" fill="#14203a">Questions it can answer</text><path d="M687.4 158H1085.0" stroke="#338ced" stroke-width="16"/>
+<text x="687.4" y="143" font-size="17" fill="#4c5b78" text-anchor="start">0.613</text>
+<text x="1085.0" y="143" font-size="17" fill="#4c5b78" text-anchor="end">0.781</text>
+<path d="M656.7 40V200" stroke="#14203a" stroke-width="2.5"/><text x="656.7" y="28" font-size="18" font-weight="700" fill="#14203a" text-anchor="middle">gate at 0.60</text>
+</svg>
