@@ -35,6 +35,7 @@ CASES = Path(__file__).with_name("cases.json")
 # these means the assistant declined, which is what a scope/gate case expects.
 _REFUSAL_MARKERS = (
     "only help with questions about",      # EN scope refusal
+    "only help you with questions about",
     "could not find", "contact the university",
     "nie znalazłem", "bulamadım", "не знайшов",
     "temporarily overloaded",              # provider down — still not an answer
@@ -54,9 +55,15 @@ _LANG_WORDS = {
 }
 
 
+def _lower(text: str) -> str:
+    """Lower case that keeps Turkish words whole: str.lower() turns "İ" into an
+    "i" and a combining dot, and a word pattern then splits "İnsan" there."""
+    return text.replace("İ", "i").lower()
+
+
 def _answer_language(text: str) -> str:
     """Language of an answer: en / pl / uk / tr, by function-word overlap."""
-    t = text.lower()
+    t = _lower(text)
     if len(re.findall(r"[а-яіїєґ]", t)) >= 3:
         return "uk"
     words = set(re.findall(r"\w+", t))
@@ -89,7 +96,7 @@ def _check(case: dict, result: dict) -> list[str]:
     # Collapse a space that sits *between digits* so a keyword check for "2900"
     # still matches a model that prints "2 900" with a thin/nbsp separator. \s
     # covers the Unicode space variants models use as thousands separators.
-    low = re.sub(r"(?<=\d)\s(?=\d)", "", answer.lower())
+    low = re.sub(r"(?<=\d)\s(?=\d)", "", _lower(answer))
     fails: list[str] = []
 
     if "answered" in checks and bool(result.get("answered")) != checks["answered"]:
@@ -106,15 +113,15 @@ def _check(case: dict, result: dict) -> list[str]:
             fails.append(f"language={got} expected {checks['lang']}")
 
     for kw in checks.get("contains_all", []):
-        if kw.lower() not in low:
+        if _lower(kw) not in low:
             fails.append(f"missing required '{kw}'")
 
     any_kw = checks.get("contains_any", [])
-    if any_kw and not any(kw.lower() in low for kw in any_kw):
+    if any_kw and not any(_lower(kw) in low for kw in any_kw):
         fails.append(f"none of {any_kw} present")
 
     for kw in checks.get("not_contains", []):
-        if kw.lower() in low:
+        if _lower(kw) in low:
             fails.append(f"forbidden '{kw}' present")
 
     return fails
