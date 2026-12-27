@@ -93,9 +93,9 @@ Every step, the components and all settings: **[docs/details.md](docs/details.md
 
 | What | Needs keys | Where |
 |---|---|---|
-| 17 unit tests: language detection, search query, chunk sizes, cache keys | no, runs in CI | [backend/tests](backend/tests) |
+| 20 unit tests: language detection, search query, chunk sizes, cache keys, the checks themselves | no, runs in CI | [backend/tests](backend/tests) |
 | 26 golden questions: tuition, languages, scope, prompt injection, refusals | yes | [backend/eval](backend/eval) |
-| 102 questions against the deployed service: all as expected on 20 September 2026 | no | [AI-Evaluation](https://github.com/codcreater1/AI-Evaluation) |
+| 102 questions against the deployed service: 96 as expected on 25 December 2026, [every miss explained](https://github.com/codcreater1/AI-Evaluation/blob/main/docs/results.md) | no | [AI-Evaluation](https://github.com/codcreater1/AI-Evaluation) |
 
 **What this does not show:** the questions and the expected answers were written for this project, and the checks
 look at facts, language and refusals. Whether every sentence is supported by its source is not measured yet.

@@ -25,6 +25,11 @@ def test_or_tsquery_empty_on_no_content():
     assert _or_tsquery("is a to of") == ""
 
 
+def test_or_tsquery_keeps_words_with_a_turkish_capital_i_whole():
+    terms = _or_tsquery("İngilizce program var mı").split(" | ")
+    assert "ingilizce" in terms and "ngilizce" not in terms
+
+
 def test_is_follow_up():
     assert rag._is_follow_up("and in Wrocław?")
     assert rag._is_follow_up("what about part-time?")
