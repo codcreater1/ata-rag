@@ -406,7 +406,10 @@ def _or_tsquery(query_text: str) -> str:
     lexemes safe to hand to to_tsquery directly.
     """
     import re
-    terms = [t for t in re.findall(r"\w+", query_text.lower()) if len(t) > 2]
+    # "İ".lower() is an "i" plus a combining dot, where \w+ would split the word
+    # and search for "ngilizce" instead of "ingilizce".
+    lowered = query_text.replace("İ", "i").lower()
+    terms = [t for t in re.findall(r"\w+", lowered) if len(t) > 2]
     # Cap the term count so a pathological question can't build a huge query.
     return " | ".join(dict.fromkeys(terms[:24]))
 
